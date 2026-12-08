@@ -306,6 +306,32 @@ const cases = [
     className: 'caseDistribucion',
     visual: '🚚',
   },
+  {
+    name: 'HAHN · EVEN360',
+    type: 'Eventos y producción técnica',
+    text: 'Sitio web y desarrollo de gestión para empresas de eventos: presupuestos, agenda, equipos y personal.',
+    className: 'caseEven360',
+    visual: '',
+    imageAlt: 'Captura del sitio web de HAHN Producciones, proyecto asociado a EVEN360',
+    detail: 'Proyecto HAHN: presencia web y desarrollo del sistema EVEN360 para organizar la operación de una empresa de eventos. La imagen corresponde al sitio público.',
+  },
+  {
+    name: 'MESA360',
+    type: 'Gestión para bares',
+    text: 'Comandas, mesas, mozos, cobros combinados y cierres por turno. Operación ágil con atajos de teclado.',
+    className: 'caseMesa360',
+    visual: '',
+    imageAlt: 'Captura real de la pantalla de ventas de MESA360 con productos y total de la mesa',
+    detail: 'Producto en desarrollo con ventas, pagos parciales, cambios de mesa, catálogo e informes. Disponible para coordinar una demostración; la integración fiscal y la puesta en marcha están pendientes de validación.',
+  },
+  {
+    name: 'Proyecto 12: tu empresa',
+    type: 'Tu empresa puede ser la próxima',
+    text: 'El próximo sistema puede ser el tuyo. Contanos qué necesitás y consultá las bonificaciones disponibles según el alcance de tu proyecto.',
+    className: 'caseNextProject',
+    visual: '',
+    contact: true,
+  },
 ]
 
 function Cases() {
@@ -316,18 +342,18 @@ function Cases() {
       <div className="caseGrid">
         {cases.map((item) => (
           <article className="caseCard" key={item.name}>
-            <div className={`caseImage ${item.className}`} role={item.className === 'caseBapo' || item.className === 'caseDistribucion' ? 'img' : undefined} aria-label={item.className === 'caseBapo' ? 'Prototipo del mapa de obras públicas de Tucumán, con datos ficticios' : item.className === 'caseDistribucion' ? 'Pantalla de ingreso a DISTRI360' : undefined}>
-              <div className="caseVisualIcon" aria-hidden="true">{item.visual}</div>
+            <div className={`caseImage ${item.className}`} role={item.imageAlt || item.className === 'caseBapo' || item.className === 'caseDistribucion' ? 'img' : undefined} aria-label={item.imageAlt || (item.className === 'caseBapo' ? 'Prototipo del mapa de obras públicas de Tucumán, con datos ficticios' : item.className === 'caseDistribucion' ? 'Pantalla de ingreso a DISTRI360' : undefined)}>
+              <div className="caseVisualIcon" aria-hidden="true">{item.visual}</div>{item.contact && <div className="nextProjectVisual" aria-hidden="true"><div className="nextProjectWindow"><div className="nextProjectDots"><i/><i/><i/></div><Code2 size={44} strokeWidth={1.5}/><div className="nextProjectLines"><i/><i/><i/></div></div><div className="nextProjectPlus">+</div></div>}
               <span>{item.type}</span>
             </div>
             <div className="caseOverlay">
               <h3>{item.name}</h3><p>{item.text}</p>
-              <details className="caseDetails">
+              {item.contact ? <a className="caseProjectContact" href={`https://wa.me/${phone}?text=${encodeURIComponent('Hola Fabricio, quiero que mi empresa sea el Proyecto 12 de DINTEGI. Me gustaría conversar sobre el sistema que necesito y las bonificaciones según su alcance.')}`} target="_blank" rel="noreferrer">Quiero ser el próximo →</a> : <details className="caseDetails">
                 <summary>Ver qué desarrollé</summary>
-                <p>{item.text}</p>
+                <p>{item.detail || item.text}</p>
                 <p>Mi trabajo: analizar el proceso, implementar las funciones y acompañar los ajustes. Las capturas y demostraciones de clientes se comparten únicamente con autorización.</p>
                 <a href={homeHref('#consulta')}>Tengo una necesidad similar →</a>
-              </details>
+              </details>}
             </div>
           </article>
         ))}

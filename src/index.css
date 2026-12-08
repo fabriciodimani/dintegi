@@ -2980,3 +2980,27 @@ main { background: #ffffff; }
 @media (max-width:1100px) { .d360-implementation-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .d360-implementation-note { flex-wrap:wrap; gap:16px; } }
 @media (max-width:820px) { .d360-faq { grid-template-columns:1fr; gap:26px; } }
 @media (max-width:640px) { .d360-implementation-grid { grid-template-columns:1fr; } .d360-faq-list summary { gap:14px; } }
+
+/* Cuarta fila del portfolio: EVEN360, MESA360 y una invitación a consultar. */
+.caseImage.caseEven360 { background: url('/images/even360-hahn.png') center 30% / cover no-repeat !important; }
+.caseImage.caseMesa360 { background: url('/images/mesa360-venta.png') center 48% / cover no-repeat !important; }
+.caseImage.caseEven360::before,.caseImage.caseEven360::after,
+.caseImage.caseMesa360::before,.caseImage.caseMesa360::after,
+.caseImage.caseNextProject::before,.caseImage.caseNextProject::after,
+.caseEven360 .caseVisualIcon,.caseMesa360 .caseVisualIcon,.caseNextProject .caseVisualIcon { display:none !important; }
+.caseCard .caseImage.caseEven360 span { background:#078aba !important; }
+.caseCard .caseImage.caseMesa360 span { background:#008f88 !important; }
+.caseCard .caseImage.caseNextProject span { background:#176bc1 !important; }
+.caseImage.caseNextProject { background:radial-gradient(ellipse at 75% 20%,#1476a0 0%,#103f69 44%,#08284a 100%) !important; }
+.nextProjectVisual { position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:24px;overflow:hidden; }
+.nextProjectWindow { position:relative;display:flex;align-items:center;gap:22px;width:190px;height:90px;padding:20px 20px 6px;box-sizing:border-box;border:1px solid #53c5e5;border-radius:9px;background:#092b4b;transform:rotate(-5deg);box-shadow:0 8px 18px #0003;color:#4de2de; }
+.nextProjectDots { position:absolute;top:9px;left:12px;display:flex;gap:4px; }
+.nextProjectDots i { width:4px;height:4px;background:#6b9eb8;border-radius:50%; }
+.nextProjectLines { display:grid;gap:7px;width:66px; }
+.nextProjectLines i { display:block;height:4px;border-radius:3px;background:#4380a3; }
+.nextProjectLines i:nth-child(2) { width:75%;background:#34b8c8; }
+.nextProjectLines i:nth-child(3) { width:50%; }
+.nextProjectPlus { display:grid;place-items:center;width:38px;height:38px;border:1px solid #58c5df66;border-radius:50%;color:#69efed;font-size:28px;font-weight:400; }
+.caseOverlay .caseProjectContact { display:inline-block !important; width:auto !important;margin-top:18px;color:#38e9ff !important;font-size:14px;font-weight:750;text-decoration:none;line-height:1.5; }
+.caseOverlay .caseProjectContact:hover { text-decoration:underline; }
+.caseProjectContact:focus-visible { outline:3px solid #38e9ff;outline-offset:5px;border-radius:3px; }
