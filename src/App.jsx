@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import Distri360 from './Distri360'
+import GestionCarousel from './GestionCarousel'
 import { DISTRI360_LOGIN_URL, DISTRI360_PAGE, DISTRI360_CONTACT } from './distri360Config'
 import dintegiLogo from './assets/dintegi-logo.svg'
 import dintegiSymbol from './assets/dintegi-simbolo-oscuro.svg'
@@ -500,6 +501,7 @@ export default function App() {
         </section>
         <Services />
         <Benefits />
+        <GestionCarousel />
         <Cases />
         <Process />
         <Founder />
